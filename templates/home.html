@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-nav">
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">Expense App</a>
+        <a href="/logout" class="btn btn-sm btn-danger">Logout</a>
+    </nav>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="text-center mb-4">
+                    Manage Your Expenses Smartly
+                </h2>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+
+                        <form method="POST" action="/add-expense">
+                            <label>Expense Title</label>
+                            <input type="text" name="title" class="form-control" required>
+
+                            <label class="mt-2">Amount</label>
+                            <input type="number" name="amount" class="form-control" required>
+
+                            <label class="mt-2">Category</label>
+                            <select name="category" class="form-control" required>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary mt-3 w-100">
+                                Add Expense
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <h4>Your Expenses</h4>
+                <table class="table table-bordered mt-2">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.title }}</td>
+                            <td>{{ expense.amount }}</td>
+                            <td>{{ expense.category }}</td>
+                            <td>{{ expense.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

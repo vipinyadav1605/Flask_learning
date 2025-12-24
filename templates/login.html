@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Expense App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-nav">
+    <nav class="navbar">
+        <a href="/register" class="navbar-brand">Expense App</a>
+    </nav>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="text-center mt-3">
+                    Bring the power of analytics to your phone
+                </h2>
+            </div>
+            <div class="col-md-4">
+                <div class="card mt-100">
+                    <div class="card-body">
+
+                        <form method="POST" action="/login">
+                            <label>Username</label>
+                            <input type="text" name="username" class="form-control" required>
+
+                            <label class="mt-2">Password</label>
+                            <input type="password" name="password" class="form-control" required>
+
+                            <button type="submit" class="btn btn-primary mt-3 w-100">
+                                Login
+                            </button>
+                        </form>
+
+                        <p class="text-center mt-3">
+                            Not a member?
+                            <a href="/register">Create Account</a>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
